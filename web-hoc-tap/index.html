@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="KHÓA HỌC TIẾNG TRUNG TRƯỜNG LINH — học tiếng Trung trực tuyến theo lộ trình của riêng bạn.">
+  <title>KHÓA HỌC TIẾNG TRUNG TRƯỜNG LINH</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&display=swap');
+
+    :root {
+      --blue: #2864e8;
+      --blue-dark: #1748bd;
+      --ink: #172033;
+      --muted: #7d8799;
+      --line: #e9edf4;
+      --surface: #fff;
+      --canvas: #f5f7fb;
+      --green: #28a879;
+      --radius: 18px;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+
+    .app { min-height: 100vh; }
+    .topbar {
+      height: 76px;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5.2%;
+      gap: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+      color: white; background: var(--blue); font-family: "Noto Serif SC", serif; font-size: 23px;
+      box-shadow: 0 7px 18px #2864e82b;
+    }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -.5px; }
+    .brand-name span { color: var(--blue); }
+    .main-nav { display: flex; align-items: center; gap: 31px; margin-left: auto; margin-right: auto; }
+    .main-nav a { font-size: 13px; font-weight: 600; color: #788296; transition: color .2s; }
+    .main-nav a:hover, .main-nav a.active { color: var(--blue); }
+    .top-actions { display: flex; align-items: center; gap: 17px; }
+    .icon-button {
+      width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 12px; color: #667187; background: white; position: relative;
+    }
+    .notification-dot { width: 7px; height: 7px; background: #f16b63; border: 1px solid white; border-radius: 50%; position: absolute; top: 8px; right: 8px; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #dce8ff; color: #2857ba; font-size: 12px; font-weight: 800; }
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .profile-copy { line-height: 1.45; }
+    .profile-copy strong { display: block; font-size: 12px; }
+    .profile-copy span { font-size: 10px; color: var(--muted); }
+
+    .layout { max-width: 1320px; margin: auto; padding: 35px 34px 60px; }
+    .welcome-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 25px; }
+    .eyebrow { color: var(--blue); font-weight: 700; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; margin: 0 0 7px; }
+    h1 { font-size: clamp(24px, 3vw, 31px); letter-spacing: -1.1px; line-height: 1.3; margin: 0; }
+    .welcome-subtitle { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .date-chip { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 10px 13px; background: white; border-radius: 11px; color: #5e687a; font-size: 11px; font-weight: 600; white-space: nowrap; }
+
+    .hero {
+      min-height: 260px; position: relative; overflow: hidden; border-radius: 22px;
+      padding: 34px 39px; color: white; margin-bottom: 23px;
+      background: linear-gradient(110deg, #173b93 0%, #2459c6 56%, #4f87ec 100%);
+      box-shadow: 0 13px 35px #2158bd22;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 390px; height: 390px; right: 10%; top: -225px; border: 1px solid #ffffff20; box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06; }
+    .hero::after { width: 310px; height: 310px; right: -58px; bottom: -214px; background: #ffffff0c; }
+    .hero-copy { max-width: 490px; position: relative; z-index: 1; }
+    .hero-label { display: inline-flex; align-items: center; gap: 7px; color: #d9e7ff; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .hero-label::before { content: ""; width: 6px; height: 6px; background: #76e3bd; border-radius: 50%; }
+    .hero h2 { font-size: clamp(23px, 3vw, 31px); line-height: 1.36; letter-spacing: -.7px; margin: 13px 0 9px; }
+    .hero p { color: #d4e2ff; font-size: 12px; line-height: 1.8; margin: 0 0 20px; max-width: 390px; }
+    .hero-bottom { display: flex; align-items: center; gap: 17px; }
+    .primary-button { border: 0; border-radius: 10px; background: white; color: #204fb5; padding: 11px 16px; font-size: 11px; font-weight: 800; transition: transform .2s, box-shadow .2s; }
+    .primary-button:hover { transform: translateY(-2px); box-shadow: 0 7px 18px #0e286c40; }
+    .hero-caption { color: #d7e4ff; font-size: 10px; }
+    .hero-art { position: absolute; width: 330px; height: 250px; right: 7%; bottom: -6px; display: grid; place-items: center; }
+    .hero-art .sun { position: absolute; width: 145px; height: 145px; border-radius: 50%; background: linear-gradient(145deg,#fff1ce,#ffd68e); right: 55px; top: 3px; opacity: .97; }
+    .hero-art .mountain { position: absolute; bottom: 0; width: 300px; height: 145px; background: #b7d2ff; clip-path: polygon(0 100%, 29% 14%, 41% 48%, 61% 0, 100% 100%); opacity: .86; }
+    .hero-art .mountain.back { width: 350px; height: 120px; background: #769fe8; clip-path: polygon(0 100%, 26% 32%, 46% 68%, 69% 8%, 100% 100%); opacity: .75; }
+    .hero-art .pagoda { position: absolute; bottom: 54px; right: 137px; width: 50px; height: 95px; z-index: 1; }
+    .pagoda .roof { position: absolute; left: 0; width: 50px; height: 13px; background: #f5f8ff; clip-path: polygon(0 100%, 17% 45%, 25% 0, 75% 0, 84% 45%, 100% 100%, 50% 77%); }
+    .pagoda .roof.r2 { top: 24px; left: 5px; width: 40px; }
+    .pagoda .roof.r3 { top: 46px; left: 9px; width: 32px; }
+    .pagoda .tower { position: absolute; width: 28px; height: 42px; left: 11px; bottom: 0; background: #eaf1ff; clip-path: polygon(13% 0,87% 0,87% 100%,13% 100%); }
+    .pagoda .top { position: absolute; height: 28px; border-left: 1px solid white; left: 25px; top: -21px; }
+
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 22px; align-items: start; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .section-heading h2 { margin: 0; font-size: 16px; letter-spacing: -.35px; }
+    .text-link { color: var(--blue); font-size: 11px; font-weight: 700; }
+    .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .course-card { background: white; border: 1px solid #edf0f5; border-radius: var(--radius); padding: 15px; transition: transform .2s, box-shadow .2s; }
+    .course-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px #18294b0c; }
+    .course-cover { height: 123px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 15px 17px; }
+    .cover-blue { background: linear-gradient(135deg,#d9e7ff,#a9c8ff); }
+    .cover-gray { background: linear-gradient(135deg,#e7eaf0,#cbd3df); }
+    .cover-sky { background: linear-gradient(135deg,#d5eff4,#a9d8e6); }
+    .cover-lilac { background: linear-gradient(135deg,#e8e4fa,#c7c4ef); }
+    .cover-title { position: relative; z-index: 1; }
+    .cover-title small { display: block; font-size: 9px; color: #51617b; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .cover-title strong { display: block; font-size: 19px; line-height: 1.3; margin-top: 6px; color: #1c3157; }
+    .hanzi { color: #ffffffa6; font-family: "Noto Serif SC", serif; font-size: 76px; line-height: 1; font-weight: 700; transform: rotate(-8deg); text-shadow: 2px 6px 12px #203c771a; }
+    .cover-gray .hanzi { color: #ffffffb3; }
+    .level-tag { position: absolute; z-index: 2; top: 11px; left: 11px; padding: 5px 8px; color: #315597; background: #ffffffd9; border-radius: 6px; font-weight: 800; font-size: 9px; }
+    .course-info { padding: 13px 2px 1px; }
+    .course-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .course-title-row h3 { margin: 0; font-size: 13px; letter-spacing: -.2px; }
+    .course-meta { margin: 6px 0 12px; color: var(--muted); font-size: 10px; }
+    .progress-head { display: flex; justify-content: space-between; color: #7c8798; font-size: 9px; margin-bottom: 6px; }
+    .progress-head strong { color: #4b5669; }
+    .progress-track { height: 5px; border-radius: 10px; background: #edf0f5; overflow: hidden; }
+    .progress-value { height: 100%; background: var(--blue); border-radius: inherit; }
+    .course-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .teacher { display: flex; align-items: center; gap: 7px; color: #687387; font-size: 9px; }
+    .teacher-avatar { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #edf2ff; color: #325db7; font-weight: 800; font-size: 9px; }
+    .continue-button { border: 0; background: #edf3ff; color: var(--blue); border-radius: 7px; font-size: 9px; font-weight: 800; padding: 8px 10px; }
+
+    .right-column { display: grid; gap: 16px; }
+    .panel { background: white; border: 1px solid #edf0f5; border-radius: var(--radius); padding: 18px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+    .panel-heading h2 { margin: 0; font-size: 13px; letter-spacing: -.2px; }
+    .mini-link { color: var(--blue); font-size: 9px; font-weight: 700; }
+    .streak-panel { background: linear-gradient(140deg,#fff 40%,#f0f5ff); }
+    .streak-summary { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .streak-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: #fff2df; color: #f1a33a; }
+    .streak-summary strong { display: block; font-size: 20px; line-height: 1.2; }
+    .streak-summary span { display: block; color: var(--muted); font-size: 9px; margin-top: 3px; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .day { display: grid; justify-items: center; gap: 7px; color: #97a0af; font-size: 8px; }
+    .day-mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #b0b8c5; background: #f2f4f8; font-size: 10px; }
+    .day.done .day-mark { background: #e8f7f1; color: var(--green); }
+    .day.today .day-mark { color: white; background: var(--blue); box-shadow: 0 3px 8px #2864e83b; }
+    .schedule-item { display: flex; align-items: flex-start; gap: 11px; padding: 11px 0; border-top: 1px solid #f0f2f6; }
+    .schedule-time { min-width: 43px; color: var(--blue); font-weight: 700; font-size: 9px; padding-top: 2px; }
+    .schedule-details strong { display: block; font-size: 10px; }
+    .schedule-details span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .schedule-dot { width: 8px; height: 8px; margin: 4px 0 0 auto; border-radius: 50%; background: #67c8a4; box-shadow: 0 0 0 4px #e8f7f1; }
+    .vocab-card { display: flex; align-items: center; justify-content: space-between; padding: 13px; border-radius: 12px; background: #f4f7fc; }
+    .vocab-card .hanzi-word { font: 600 27px "Noto Serif SC", serif; color: #253e70; }
+    .vocab-card .pinyin { font-size: 9px; color: #8993a4; margin-top: 3px; }
+    .vocab-meaning { text-align: right; font-size: 10px; font-weight: 700; }
+    .vocab-meaning span { display: block; color: var(--muted); font-size: 8px; font-weight: 500; margin-top: 4px; }
+    .vocab-next { width: 28px; height: 28px; border: 1px solid #e6eaf1; background: white; border-radius: 8px; color: #78849a; display: grid; place-items: center; }
+    .bottom-note { text-align: center; color: #a0a8b5; font-size: 9px; margin-top: 31px; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 18px); opacity: 0; pointer-events: none; transition: .25s; color: white; background: #172033; padding: 12px 17px; border-radius: 10px; font-size: 11px; z-index: 10; box-shadow: 0 7px 24px #17203333; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .menu-button { display: none; }
+    .brand-name { font-size: 14px; letter-spacing: -.3px; }
+    .brand-name span { color: #8db4ff; }
+    .topbar { background: rgba(17, 24, 39, .97); border-color: #283247; color: #f7f9fd; }
+    .main-nav a { color: #a6afc0; }
+    .icon-button { background: #1d2739; border-color: #344057; color: #d7deeb; }
+    .profile-copy span { color: #a6afc0; }
+    .avatar { background: #284474; color: #d7e5ff; }
+    .menu-button { color: #d7deeb; }
+    .register-section { margin: 24px 0; padding: 23px; border-radius: 18px; border: 1px solid var(--line); background: white; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .register-section h2 { margin: 0; font-size: 16px; }
+    .register-section p { color: var(--muted); font-size: 11px; margin: 7px 0 0; line-height: 1.7; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 9px; flex-shrink: 0; }
+    .action-button { border: 0; border-radius: 9px; padding: 11px 14px; background: var(--blue); color: white; font-size: 10px; font-weight: 800; }
+    .action-button.secondary { color: #34415a; border: 1px solid #e4e9f1; background: white; }
+    .secondary-link { color: #315fb9; font-size: 10px; font-weight: 800; }
+    .dark-admin { margin-top: 23px; padding: 24px; background: #111827; color: #f5f7fb; border: 1px solid #293448; border-radius: 18px; }
+    .admin-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+    .admin-heading h2 { font-size: 16px; margin: 0; }
+    .admin-heading p { color: #9da9bd; font-size: 10px; line-height: 1.7; margin: 6px 0 0; }
+    .admin-badge { border: 1px solid #485873; border-radius: 20px; padding: 6px 9px; color: #bac8de; font-size: 8px; font-weight: 800; white-space: nowrap; }
+    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 17px; }
+    .admin-stat { background: #1b2535; border: 1px solid #2b374b; border-radius: 11px; padding: 13px; }
+    .admin-stat span { display: block; color: #a4afc2; font-size: 9px; }
+    .admin-stat strong { display: block; font-size: 19px; margin-top: 6px; }
+    .admin-foot { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .admin-foot button { background: #263248; border: 1px solid #39465d; color: #e2e8f3; }
+    .setup-note { color: #b6c1d2; font-size: 9px; line-height: 1.7; border-top: 1px solid #2b374b; margin: 17px 0 0; padding-top: 13px; }
+    dialog { width: min(440px, calc(100% - 28px)); border: 1px solid #e3e8f0; border-radius: 18px; padding: 0; color: var(--ink); box-shadow: 0 24px 80px #10152255; }
+    dialog::backdrop { background: #111827a8; backdrop-filter: blur(3px); }
+    .dialog-content { padding: 24px; }
+    .dialog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .dialog-top h2 { margin: 0; font-size: 18px; }
+    .dialog-top p { color: var(--muted); font-size: 10px; line-height: 1.7; margin: 7px 0 0; }
+    .dialog-close { width: 30px; height: 30px; border: 1px solid var(--line); background: white; border-radius: 9px; color: #647086; font-size: 18px; }
+    .google-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin-top: 18px; border: 1px solid #dfe4ec; border-radius: 10px; background: white; color: #283247; padding: 11px; font-size: 11px; font-weight: 700; }
+    .form-divider { display: flex; align-items: center; gap: 9px; color: #98a1af; font-size: 9px; margin: 16px 0; }
+    .form-divider::before, .form-divider::after { content: ""; height: 1px; background: #edf0f5; flex: 1; }
+    .field-label { display: block; font-size: 10px; font-weight: 700; margin: 11px 0 6px; }
+    .text-field, .select-field, .message-field { width: 100%; border: 1px solid #dfe4ec; background: white; border-radius: 9px; padding: 10px 11px; font-size: 11px; color: var(--ink); outline: none; }
+    .text-field:focus, .select-field:focus, .message-field:focus { border-color: #6a92ee; box-shadow: 0 0 0 3px #2864e814; }
+    .message-field { min-height: 85px; resize: vertical; }
+    .dialog-submit { width: 100%; margin-top: 15px; }
+    .demo-disclaimer { color: #768196; background: #f4f6fa; border-radius: 9px; padding: 10px; font-size: 9px; line-height: 1.65; margin: 13px 0 0; }
+    .contact-link { display: inline-flex; align-items: center; gap: 7px; color: #176f52; background: #eaf8f1; border-radius: 9px; padding: 10px 12px; font-size: 10px; font-weight: 800; margin-top: 11px; }
+    .course-select { min-width: 210px; }
+    .bottom-note a { color: var(--blue); font-weight: 700; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 0 24px; }
+      .main-nav { gap: 17px; }
+      .profile-copy { display: none; }
+      .layout { padding: 28px 24px 48px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr) 255px; gap: 15px; }
+      .hero-art { right: 1%; transform: scale(.85); transform-origin: bottom right; }
+    }
+    @media (max-width: 760px) {
+      .topbar { height: 66px; padding: 0 18px; }
+      .main-nav { display: none; position: absolute; top: 65px; left: 0; right: 0; background: white; padding: 16px 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px; }
+      .main-nav.open { display: flex; }
+      .menu-button { display: grid; }
+      .top-actions { margin-left: auto; gap: 10px; }
+      .layout { padding: 24px 17px 40px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .right-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .right-column .panel:last-child { grid-column: 1 / -1; }
+      .hero { min-height: 245px; padding: 29px 25px; }
+      .hero-copy { max-width: 60%; }
+      .hero-art { right: -9%; transform: scale(.67); }
+    }
+    @media (max-width: 520px) {
+      .brand-name { font-size: 16px; }
+      .top-actions .icon-button:first-child { display: none; }
+      .welcome-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .date-chip { padding: 8px 10px; }
+      .hero { min-height: 250px; padding: 25px 20px; }
+      .hero-copy { max-width: 100%; }
+      .hero h2 { max-width: 280px; font-size: 23px; }
+      .hero p { max-width: 250px; font-size: 10px; }
+      .hero-art { opacity: .24; right: -100px; transform: scale(.68); }
+      .hero-bottom { gap: 10px; }
+      .hero-caption { font-size: 9px; }
+      .course-grid { grid-template-columns: 1fr; }
+      .course-cover { height: 135px; }
+      .right-column { grid-template-columns: 1fr; }
+      .right-column .panel:last-child { grid-column: auto; }
+      .panel { padding: 16px; }
+      .register-section { align-items: flex-start; flex-direction: column; padding: 18px; }
+      .action-row { width: 100%; }
+      .action-row button { flex: 1; }
+      .admin-grid { grid-template-columns: 1fr; }
+      .admin-heading { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mandarin trang chủ">
+        <span class="brand-mark" aria-hidden="true">文</span>
+        <span class="brand-name">KHÓA HỌC TIẾNG TRUNG<br>TRƯỜNG LINH<span>.</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a class="active" href="#tong-quan">Tổng quan</a>
+        <a href="#khoa-hoc">Khóa học</a>
+        <a href="#dang-ky">Đăng ký</a>
+        <a href="#lich-hoc">Lịch học</a>
+        <a href="#ho-tro">Hỗ trợ</a>
+        <a href="#quan-tri">Admin</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" type="button" aria-label="Thông báo">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">AL</div>
+          <div class="profile-copy"><strong>Khách truy cập</strong><span>Chưa đăng nhập</span></div>
+        </div>
+        <button class="action-button" type="button" data-open-dialog="account-dialog">Đăng nhập</button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Mở menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout" id="tong-quan">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">Thứ ba, ngày 12 tháng 11</p>
+          <h1>Chào buổi sáng, Anh Linh <span aria-hidden="true">✦</span></h1>
+          <p class="welcome-subtitle">Mỗi ngày một chút, bạn sẽ tiến xa hơn bạn nghĩ.</p>
+        </div>
+        <div class="date-chip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          Thứ ba, 12 Tháng 11, 2024
+        </div>
+      </div>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="hero-label">Lộ trình của bạn</span>
+          <h2 id="hero-title">Chinh phục tiếng Trung, bắt đầu từ hôm nay.</h2>
+          <p>Tiếp tục hành trình HSK 2 của bạn. Chỉ cần 15 phút mỗi ngày để tạo nên khác biệt.</p>
+          <div class="hero-bottom">
+            <button class="primary-button" type="button" data-toast="Đang mở bài học tiếp theo của bạn...">Tiếp tục học <span aria-hidden="true">→</span></button>
+            <span class="hero-caption">Bài 08 · Mua sắm và giá cả</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="mountain back"></div><div class="mountain"></div>
+          <div class="pagoda"><span class="top"></span><span class="roof"></span><span class="roof r2"></span><span class="roof r3"></span><span class="tower"></span></div>
+        </div>
+      </section>
+
+      <section class="register-section" id="dang-ky" aria-labelledby="register-title">
+        <div>
+          <p class="eyebrow">Bắt đầu học ngay</p>
+          <h2 id="register-title">Chọn lộ trình tiếng Trung phù hợp với bạn</h2>
+          <p>Đăng ký khóa học hoặc liên hệ Trường Linh để được tư vấn cấp độ và lịch học.</p>
+        </div>
+        <div class="action-row">
+          <button class="action-button" type="button" data-open-dialog="register-dialog">Đăng ký khóa học</button>
+          <a class="action-button secondary" href="https://zalo.me/0373208633" target="_blank" rel="noopener noreferrer">Tư vấn qua Zalo</a>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section id="khoa-hoc" aria-labelledby="courses-title">
+          <div class="section-heading">
+            <h2 id="courses-title">Khóa học của tôi</h2>
+            <a class="text-link" href="#kham-pha">Khám phá khóa học <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="course-grid">
+            <article class="course-card">
+              <div class="course-cover cover-blue">
+                <span class="level-tag">HSK 2</span>
+                <div class="cover-title"><small>Giao tiếp thực tế</small><strong>Tiếng Trung<br>trung cấp</strong></div>
+                <span class="hanzi" aria-hidden="true">学</span>
+              </div>
+              <div class="course-info">
+                <div class="course-title-row"><h3>Tiếng Trung giao tiếp — HSK 2</h3></div>
+                <p class="course-meta">24 bài học&nbsp; · &nbsp;6 giờ 30 phút</p>
+                <div class="progress-head"><span>Tiến độ học tập</span><strong>68%</strong></div>
+                <div class="progress-track" role="progressbar" aria-label="Tiến độ khóa học HSK 2" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-value" style="width:68%"></div></div>
+                <div class="course-footer"><span class="teacher"><span class="teacher-avatar">M</span> Cô Minh Anh</span><button class="continue-button" type="button" data-toast="Đang mở khóa học HSK 2...">Học tiếp</button></div>
+              </div>
+            </article>
+            <article class="course-card">
+              <div class="course-cover cover-gray">
+                <span class="level-tag">HSK 3</span>
+                <div class="cover-title"><small>Xây nền vững chắc</small><strong>Ngữ pháp<br>tiếng Trung</strong></div>
+                <span class="hanzi" aria-hidden="true">语</span>
+              </div>
+              <div class="course-info">
+                <div class="course-title-row"><h3>Ngữ pháp tiếng Trung ứng dụng</h3></div>
+                <p class="course-meta">18 bài học&nbsp; · &nbsp;4 giờ 15 phút</p>
+                <div class="progress-head"><span>Tiến độ học tập</span><strong>32%</strong></div>
+                <div class="progress-track" role="progressbar" aria-label="Tiến độ khóa học ngữ pháp" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100"><div class="progress-value" style="width:32%;background:#697a9e"></div></div>
+                <div class="course-footer"><span class="teacher"><span class="teacher-avatar">T</span> Thầy Quốc Bảo</span><button class="continue-button" type="button" data-toast="Đang mở khóa học ngữ pháp...">Học tiếp</button></div>
+              </div>
+            </article>
+            <article class="course-card">
+              <div class="course-cover cover-sky">
+                <span class="level-tag">CƠ BẢN</span>
+                <div class="cover-title"><small>Đọc và viết</small><strong>Hán tự cho<br>người mới</strong></div>
+                <span class="hanzi" aria-hidden="true">汉</span>
+              </div>
+              <div class="course-info">
+                <div class="course-title-row"><h3>Nhập môn Hán tự — 300 chữ</h3></div>
+                <p class="course-meta">12 bài học&nbsp; · &nbsp;3 giờ</p>
+                <div class="progress-head"><span>Tiến độ học tập</span><strong>45%</strong></div>
+                <div class="progress-track" role="progressbar" aria-label="Tiến độ khóa học Hán tự" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"><div class="progress-value" style="width:45%;background:#43a4b9"></div></div>
+                <div class="course-footer"><span class="teacher"><span class="teacher-avatar">L</span> Cô Lệ Thu</span><button class="continue-button" type="button" data-toast="Đang mở khóa học Hán tự...">Học tiếp</button></div>
+              </div>
+            </article>
+            <article class="course-card">
+              <div class="course-cover cover-lilac">
+                <span class="level-tag">NGHE NÓI</span>
+                <div class="cover-title"><small>Phản xạ tự nhiên</small><strong>Phát âm &<br>thanh điệu</strong></div>
+                <span class="hanzi" aria-hidden="true">声</span>
+              </div>
+              <div class="course-info">
+                <div class="course-title-row"><h3>Luyện phát âm chuẩn phổ thông</h3></div>
+                <p class="course-meta">16 bài học&nbsp; · &nbsp;2 giờ 45 phút</p>
+                <div class="progress-head"><span>Tiến độ học tập</span><strong>20%</strong></div>
+                <div class="progress-track" role="progressbar" aria-label="Tiến độ khóa học phát âm" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><div class="progress-value" style="width:20%;background:#8876d8"></div></div>
+                <div class="course-footer"><span class="teacher"><span class="teacher-avatar">A</span> Cô Ánh Dương</span><button class="continue-button" type="button" data-toast="Đang mở khóa học phát âm...">Học tiếp</button></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="right-column" aria-label="Thông tin học tập">
+          <section class="panel streak-panel">
+            <div class="panel-heading"><h2>Chuỗi ngày học</h2><span class="mini-link">Tháng này</span></div>
+            <div class="streak-summary">
+              <div class="streak-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2.7c.5 3.4-1.6 4.7-2.9 6.4-1.1-1.1-1.4-2.5-1.1-3.8C7.2 7.1 5 10 5 13.4a7 7 0 0 0 14 0c0-4.3-2.5-8-5.5-10.7ZM12 18.8a3.1 3.1 0 0 1-3.1-3.1c0-1.5 1-2.6 2.2-3.9.4 1.1 1.2 1.6 2 2.2.9.7 2 1.4 2 2.6a3.1 3.1 0 0 1-3.1 3.1Z"/></svg>
+              </div>
+              <div><strong>5 ngày <span style="font-size:12px">✦</span></strong><span>Bạn đang làm rất tốt!</span></div>
+            </div>
+            <div class="week" aria-label="Hoạt động học trong tuần">
+              <div class="day done"><span>T2</span><span class="day-mark">✓</span></div>
+              <div class="day done"><span>T3</span><span class="day-mark">✓</span></div>
+              <div class="day today"><span>T4</span><span class="day-mark">•</span></div>
+              <div class="day"><span>T5</span><span class="day-mark">·</span></div>
+              <div class="day"><span>T6</span><span class="day-mark">·</span></div>
+              <div class="day"><span>T7</span><span class="day-mark">·</span></div>
+              <div class="day"><span>CN</span><span class="day-mark">·</span></div>
+            </div>
+          </section>
+
+          <section class="panel" id="lich-hoc">
+            <div class="panel-heading"><h2>Lịch học hôm nay</h2><a class="mini-link" href="#lich-hoc">Xem lịch</a></div>
+            <div class="schedule-item">
+              <span class="schedule-time">09:30</span>
+              <div class="schedule-details"><strong>Từ vựng HSK 2</strong><span>Ôn tập · 15 phút</span></div>
+              <span class="schedule-dot" aria-label="Đã hoàn thành"></span>
+            </div>
+            <div class="schedule-item">
+              <span class="schedule-time">19:00</span>
+              <div class="schedule-details"><strong>Luyện nghe giao tiếp</strong><span>Bài 08 · 25 phút</span></div>
+              <span class="schedule-dot" style="background:#d7deea;box-shadow:0 0 0 4px #f1f3f7" aria-label="Sắp tới"></span>
+            </div>
+          </section>
+
+          <section class="panel" id="tu-vung">
+            <div class="panel-heading"><h2>Từ vựng mỗi ngày</h2><span class="mini-link">01 / 05</span></div>
+            <div class="vocab-card">
+              <div><div class="hanzi-word" id="word-hanzi">你好</div><div class="pinyin" id="word-pinyin">nǐ hǎo</div></div>
+              <div class="vocab-meaning"><span id="word-meaning" style="color:var(--ink);font-size:10px;font-weight:700">Xin chào</span><span>Danh từ / lời chào</span></div>
+              <button class="vocab-next" id="next-word" type="button" aria-label="Xem từ tiếp theo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="dark-admin" id="quan-tri" aria-labelledby="admin-title">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow" style="color:#8db4ff">Khu vực quản trị</p>
+            <h2 id="admin-title">Bảng điều khiển Admin</h2>
+            <p>Giao diện xem trước dành cho quản trị viên Trường Linh.</p>
+          </div>
+          <span class="admin-badge">BẢN XEM TRƯỚC · CHƯA CÓ DỮ LIỆU THẬT</span>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-stat"><span>Học viên đăng ký</span><strong>—</strong></div>
+          <div class="admin-stat"><span>Khóa học đang mở</span><strong>—</strong></div>
+          <div class="admin-stat"><span>Báo cáo chờ xử lý</span><strong>—</strong></div>
+        </div>
+        <div class="admin-foot">
+          <button class="action-button secondary" type="button" data-admin-action="Quản lý khóa học">Quản lý khóa học</button>
+          <button class="action-button secondary" type="button" data-admin-action="Xem đăng ký học viên">Đăng ký học viên</button>
+          <button class="action-button secondary" type="button" data-open-dialog="report-dialog">Báo cáo & hỗ trợ</button>
+          <button class="action-button secondary" type="button" data-open-dialog="account-dialog">Đăng nhập Admin</button>
+        </div>
+        <p class="setup-note">Lưu ý: đăng nhập Google/tên đăng nhập, phân quyền Admin và lưu dữ liệu cần máy chủ, cơ sở dữ liệu, HTTPS và cấu hình OAuth. Không nhập mật khẩu thật vào bản giao diện tĩnh này.</p>
+      </section>
+      <p class="bottom-note">© 2026 KHÓA HỌC TIẾNG TRUNG TRƯỜNG LINH · <a href="https://zalo.me/0373208633" target="_blank" rel="noopener noreferrer">Liên hệ Admin qua Zalo: 0373 208 633</a></p>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-content">
+      <div class="dialog-top">
+        <div><h2 id="account-title">Tài khoản học viên</h2><p>Tạo tài khoản mới hoặc đăng nhập để theo dõi lộ trình học.</p></div>
+        <button class="dialog-close" type="button" aria-label="Đóng" data-close-dialog>×</button>
+      </div>
+      <button class="google-button" type="button" data-auth-demo="Đăng nhập Google chưa được kết nối. Cần cấu hình Google OAuth và máy chủ trước khi sử dụng.">
+        <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.7-4.1 6.1v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4v-5.2H5.8a20 20 0 0 0 0 17.8l6.8-5.2Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/></svg>
+        Tiếp tục với Google
+      </button>
+      <div class="form-divider">hoặc dùng tên đăng nhập</div>
+      <form data-demo-form="Đăng nhập chưa được kết nối với máy chủ. Không gửi thông tin tài khoản trên bản demo.">
+        <label class="field-label" for="login-name">Tên đăng nhập hoặc email</label>
+        <input class="text-field" id="login-name" name="username" autocomplete="username" placeholder="Tên đăng nhập / email" required>
+        <label class="field-label" for="login-password">Mật khẩu</label>
+        <input class="text-field" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Chỉ nhập khi hệ thống đã được cấu hình" required>
+        <button class="action-button dialog-submit" type="submit">Đăng nhập</button>
+      </form>
+      <button class="secondary-link" type="button" style="border:0;background:none;margin-top:13px;padding:0" data-open-dialog="register-dialog">Chưa có tài khoản? Tạo tài khoản học viên</button>
+      <p class="demo-disclaimer">Bản hiện tại chỉ là giao diện tĩnh, chưa xác thực hay lưu tài khoản. Đăng ký Google cần tạo OAuth Client ID và cấu hình callback trên máy chủ.</p>
+    </div>
+  </dialog>
+  <dialog id="register-dialog" aria-labelledby="register-dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-top">
+        <div><h2 id="register-dialog-title">Đăng ký khóa học</h2><p>Để lại thông tin để được tư vấn lộ trình phù hợp.</p></div>
+        <button class="dialog-close" type="button" aria-label="Đóng" data-close-dialog>×</button>
+      </div>
+      <form data-demo-form="Mẫu đăng ký chưa được gửi vì website chưa kết nối máy chủ. Vui lòng liên hệ Zalo để được hỗ trợ.">
+        <label class="field-label" for="student-name">Họ và tên</label>
+        <input class="text-field" id="student-name" name="name" autocomplete="name" placeholder="Tên của bạn" required>
+        <label class="field-label" for="student-contact">Email hoặc số điện thoại</label>
+        <input class="text-field" id="student-contact" name="contact" autocomplete="email" placeholder="Thông tin liên hệ" required>
+        <label class="field-label" for="course-choice">Khóa học quan tâm</label>
+        <select class="select-field course-select" id="course-choice" name="course">
+          <option>Tiếng Trung giao tiếp — HSK 2</option><option>Ngữ pháp tiếng Trung ứng dụng</option><option>Nhập môn Hán tự — 300 chữ</option><option>Luyện phát âm chuẩn phổ thông</option>
+        </select>
+        <button class="action-button dialog-submit" type="submit">Gửi yêu cầu đăng ký</button>
+      </form>
+      <a class="contact-link" href="https://zalo.me/0373208633" target="_blank" rel="noopener noreferrer">Liên hệ Admin qua Zalo: 0373 208 633</a>
+      <p class="demo-disclaimer">Biểu mẫu chưa gửi hoặc lưu thông tin. Để đăng ký thật, vui lòng liên hệ Admin qua Zalo.</p>
+    </div>
+  </dialog>
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <div class="dialog-content">
+      <div class="dialog-top">
+        <div><h2 id="report-title">Báo cáo vấn đề / cần hỗ trợ</h2><p>Ghi lại vấn đề bạn gặp và liên hệ Admin qua Zalo.</p></div>
+        <button class="dialog-close" type="button" aria-label="Đóng" data-close-dialog>×</button>
+      </div>
+      <form data-demo-form="Báo cáo chưa được gửi hoặc lưu. Hãy liên hệ Admin trực tiếp qua Zalo bên dưới.">
+        <label class="field-label" for="report-subject">Nội dung cần hỗ trợ</label>
+        <input class="text-field" id="report-subject" name="subject" placeholder="Ví dụ: Không mở được bài học" required>
+        <label class="field-label" for="report-message">Mô tả chi tiết</label>
+        <textarea class="message-field" id="report-message" name="message" placeholder="Mô tả vấn đề bạn gặp..." required></textarea>
+        <button class="action-button dialog-submit" type="submit">Gửi báo cáo</button>
+      </form>
+      <a class="contact-link" href="https://zalo.me/0373208633" target="_blank" rel="noopener noreferrer">Nhắn Admin trên Zalo: 0373 208 633</a>
+      <p class="demo-disclaimer">Báo cáo chưa được gửi hay lưu tự động vì chưa có máy chủ. Vui lòng không nhập dữ liệu nhạy cảm.</p>
+    </div>
+  </dialog>
+  <script>
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+    document.querySelectorAll("[data-toast]").forEach((button) => {
+      button.addEventListener("click", () => {
+        toast.textContent = button.dataset.toast;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+      });
+    });
+
+    document.querySelectorAll("[data-open-dialog]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const dialog = document.getElementById(button.dataset.openDialog);
+        document.querySelectorAll("dialog[open]").forEach((openDialog) => openDialog.close());
+        dialog.showModal();
+      });
+    });
+    document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+      button.addEventListener("click", () => button.closest("dialog").close());
+    });
+    document.querySelectorAll("[data-demo-form]").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        toast.textContent = form.dataset.demoForm;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 4200);
+      });
+    });
+    document.querySelectorAll("[data-auth-demo]").forEach((button) => {
+      button.addEventListener("click", () => {
+        toast.textContent = button.dataset.authDemo;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 4200);
+      });
+    });
+    document.querySelectorAll("[data-admin-action]").forEach((button) => {
+      button.addEventListener("click", () => {
+        toast.textContent = `${button.dataset.adminAction}: cần kết nối máy chủ và cơ sở dữ liệu để quản lý dữ liệu thật.`;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 4200);
+      });
+    });
+
+    const menuButton = document.querySelector("#menu-button");
+    const mainNav = document.querySelector("#main-nav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        mainNav.querySelectorAll("a").forEach((item) => item.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    const words = [
+      { hanzi: "你好", pinyin: "nǐ hǎo", meaning: "Xin chào" },
+      { hanzi: "谢谢", pinyin: "xiè xie", meaning: "Cảm ơn" },
+      { hanzi: "学习", pinyin: "xué xí", meaning: "Học tập" },
+      { hanzi: "朋友", pinyin: "péng you", meaning: "Bạn bè" },
+      { hanzi: "加油", pinyin: "jiā yóu", meaning: "Cố lên" }
+    ];
+    let wordIndex = 0;
+    document.querySelector("#next-word").addEventListener("click", () => {
+      wordIndex = (wordIndex + 1) % words.length;
+      document.querySelector("#word-hanzi").textContent = words[wordIndex].hanzi;
+      document.querySelector("#word-pinyin").textContent = words[wordIndex].pinyin;
+      document.querySelector("#word-meaning").textContent = words[wordIndex].meaning;
+      document.querySelector("#tu-vung .mini-link").textContent =
+        `${String(wordIndex + 1).padStart(2, "0")} / ${String(words.length).padStart(2, "0")}`;
+    });
+  </script>
+</body>
+</html>
